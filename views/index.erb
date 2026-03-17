@@ -1,0 +1,116 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+    <meta charset="UTF-8">
+    <meta http-equiv="X-UA-Compatible" content="IE=edge">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Dev-Pulse | Sistem Analiz Paneli</title>
+    <!-- Cache buster eklendi: Her seferinde güncel CSS'i çekmeye zorlar -->
+    <link rel="stylesheet" href="/css/style.css?v=<%= Time.now.to_i %>">
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>DEV-PULSE PRO v2.0</h1>
+            <div class="search-section">
+                <form action="/" method="get">
+                    <input type="text" name="search" class="search-input" placeholder="İsim ara..." value="<%= @arama %>">
+                    <button type="submit" class="search-btn">SORGULA</button>
+                </form>
+            </div>
+        </header>
+
+        <section class="stats-container">
+            <div class="stat-box">
+                <h4>Personel Gücü</h4>
+                <div class="val"><%= @toplam_kisi %></div>
+            </div>
+            <div class="stat-box">
+                <h4>Genel Verimlilik</h4>
+                <div class="val">%<%= @ort_verimlilik %></div>
+            </div>
+            <div class="stat-box">
+                <h4>Sistem Altyapısı</h4>
+                <div class="val">Ruby 3.4</div>
+            </div>
+        </section>
+
+        <main class="main-content">
+            <div class="left-side">
+                <span class="section-label">GELİŞTİRİCİ VERİ HAVUZU</span>
+                <div class="dev-list">
+                    <% if @yazilimcilar.empty? %>
+                        <div class="dev-card">Kayıt bulunamadı.</div>
+                    <% else %>
+                        <% @yazilimcilar.each do |dev| %>
+                            <div class="dev-card">
+                                <div>
+                                    <span class="dev-name"><%= dev.ad_soyad %></span>
+                                    <div class="dev-info"><%= dev.unvan %> • <%= dev.ana_dil %></div>
+                                </div>
+                                <div class="dev-score">+<%= dev.verimlilik_puani %></div>
+                            </div>
+                        <% end %>
+                    <% end %>
+                </div>
+            </div>
+
+            <div class="right-side">
+                <span class="section-label">DAĞILIM ANALİZİ</span>
+                <div class="analytics-box">
+                    <canvas id="devPulseChart"></canvas>
+                </div>
+
+                <div class="status-panel">
+                    <div class="status-row">
+                        <span>Servis Durumu</span>
+                        <span class="active-text">AKTİF</span>
+                    </div>
+                    <div class="status-row">
+                        <span>Veritabanı</span>
+                        <span>SQLite3</span>
+                    </div>
+                    <div class="status-row">
+                        <span>Lokasyon</span>
+                        <span>Yerel Sunucu</span>
+                    </div>
+                </div>
+            </div>
+        </main>
+
+        <footer>
+            <a href="/" class="btn btn-secondary">Paneli Yenile</a>
+            <a href="/api/durum" target="_blank" class="btn btn-primary">Sistem API (JSON)</a>
+        </footer>
+    </div>
+
+    <script>
+        const ctx = document.getElementById('devPulseChart');
+        const rawData = <%= @unvan_dagilimi %>;
+        
+        new Chart(ctx, {
+            type: 'doughnut',
+            data: {
+                labels: Object.keys(rawData),
+                datasets: [{
+                    data: Object.values(rawData),
+                    backgroundColor: ['#7c4dff', '#00f2ff', '#f2994a', '#27ae60', '#eb5757'],
+                    borderWidth: 0
+                }]
+            },
+            options: {
+                responsive: true,
+                maintainAspectRatio: false,
+                plugins: {
+                    legend: {
+                        position: 'bottom',
+                        labels: { color: '#666', font: { size: 10 } }
+                    }
+                },
+                cutout: '70%'
+            }
+        });
+    </script>
+</body>
+</html>

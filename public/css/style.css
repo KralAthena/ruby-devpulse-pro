@@ -1,0 +1,200 @@
+@import url('https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;600;700;800&display=swap');
+
+/* --- STANDART SIFIRLAMA --- */
+* { 
+    margin: 0; 
+    padding: 0; 
+    box-sizing: border-box; 
+    -webkit-font-smoothing: antialiased;
+}
+
+body {
+    font-family: 'Outfit', Arial, sans-serif;
+    background-color: #050508;
+    color: #ffffff;
+    padding: 40px;
+    line-height: 1.6;
+    min-height: 100vh;
+}
+
+.container { 
+    max-width: 1200px; 
+    margin: 0 auto; 
+    width: 100%;
+}
+
+/* --- HEADER (ESKİ USUL FLEX) --- */
+header {
+    width: 100%;
+    margin-bottom: 50px;
+    padding-bottom: 20px;
+    border-bottom: 1px solid rgba(255,255,255,0.1);
+    display: block;
+    overflow: hidden; /* Clearfix */
+}
+
+h1 { 
+    float: left;
+    font-size: 1.8rem; 
+    font-weight: 800; 
+}
+
+.search-section { 
+    float: right;
+    display: block;
+}
+
+.search-input {
+    background: #1a1a24;
+    border: 1px solid #333;
+    color: #fff;
+    padding: 10px 15px;
+    border-radius: 8px;
+    width: 220px;
+    outline: none;
+    margin-right: 10px;
+}
+
+.search-btn {
+    background: #7c4dff;
+    color: #fff;
+    border: none;
+    padding: 10px 20px;
+    border-radius: 8px;
+    cursor: pointer;
+    font-weight: 600;
+}
+
+/* --- ISTATISTIKLER (MARGIN ILE BOŞLUK) --- */
+.stats-container {
+    display: flex;
+    flex-wrap: wrap;
+    margin: 0 -10px 50px -10px; /* Gap yerine negatif margin */
+}
+
+.stat-box {
+    flex: 1;
+    min-width: 250px;
+    background: #12121a; /* Solid renk (Backdrop-filter yedeği) */
+    border: 1px solid rgba(255,255,255,0.06);
+    padding: 30px;
+    border-radius: 15px;
+    margin: 10px; /* Gap yerine margin */
+}
+
+.stat-box h4 { 
+    color: #666; 
+    font-size: 0.75rem; 
+    text-transform: uppercase; 
+    letter-spacing: 1px; 
+    margin-bottom: 10px; 
+}
+
+.stat-box .val { 
+    font-size: 2.2rem; 
+    font-weight: 800; 
+}
+
+/* --- ANA PANEL (2 SÜTUN GARANTİSİ) --- */
+.main-content {
+    display: flex;
+    flex-wrap: wrap;
+    margin: 0 -20px;
+}
+
+.left-side { 
+    flex: 1;
+    min-width: 500px;
+    padding: 0 20px;
+}
+
+.right-side { 
+    width: 380px; 
+    padding: 0 20px;
+}
+
+/* --- KARTLAR --- */
+.dev-list { 
+    display: block;
+}
+
+.dev-card {
+    background: #12121a;
+    border: 1px solid rgba(255,255,255,0.05);
+    padding: 20px 25px;
+    border-radius: 12px;
+    margin-bottom: 15px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.dev-name { 
+    font-size: 1.1rem; 
+    font-weight: 600; 
+    display: block;
+    margin-bottom: 3px;
+}
+
+.dev-info { 
+    color: #666; 
+    font-size: 0.85rem; 
+}
+
+.dev-score { 
+    color: #7c4dff; 
+    font-weight: 800; 
+    font-size: 1.2rem; 
+}
+
+/* --- SAG PANEL --- */
+.analytics-box {
+    background: #12121a;
+    border: 1px solid rgba(255,255,255,0.05);
+    padding: 25px;
+    border-radius: 15px;
+    height: 350px;
+    margin-bottom: 30px;
+}
+
+.status-panel {
+    background: #0f0f16;
+    border: 1px solid rgba(124, 77, 255, 0.2);
+    padding: 20px;
+    border-radius: 12px;
+}
+
+.status-row { 
+    display: flex; 
+    justify-content: space-between; 
+    margin-bottom: 10px; 
+    font-size: 0.85rem; 
+}
+
+.active-text { color: #00ffa3; font-weight: 700; }
+
+/* --- FOOTER --- */
+footer {
+    margin-top: 50px;
+    text-align: center;
+    padding-bottom: 50px;
+}
+
+.btn {
+    display: inline-block;
+    text-decoration: none;
+    padding: 12px 30px;
+    border-radius: 8px;
+    font-weight: 600;
+    margin: 0 10px;
+}
+
+.btn-primary { background: #7c4dff; color: #fff; }
+.btn-secondary { border: 1px solid #333; color: #fff; }
+
+/* --- EDGE/MODERN OLMAYAN TARAYICI DESTEĞİ --- */
+@media screen and (max-width: 900px) {
+    .main-content { flex-direction: column; }
+    .right-side { width: 100%; margin-top: 30px; }
+    .left-side { min-width: 100%; }
+}

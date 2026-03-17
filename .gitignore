@@ -1,0 +1,19 @@
+# Git tarafından takip edilmeyecek dosyalar
+
+# SQLite Veritabanı (Local veri)
+db/*.sqlite3
+db/*.sqlite3-journal
+
+# Ruby ve Sistem Dosyaları
+.ruby-version
+.bundle/
+vendor/bundle/
+*.gem
+*.rbc
+.DS_Store
+.vscode/
+
+# Geçici dosyalar
+tmp/
+*.log
+debug.txt
